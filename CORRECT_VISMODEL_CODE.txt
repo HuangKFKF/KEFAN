@@ -1,0 +1,12 @@
+# 正确的 VisModel 初始化代码
+# 替换 scripts/train_detection_visualization.py 第 125-131 行
+
+        model = VisModel(
+            encoder_dims=encoder_dims,
+            decoder_dims=decoder_dims
+        ).to(self.device)
+
+# 注意：
+# 1. 前面有 8 个空格的缩进（2 个 tab）
+# 2. encoder_dims 和 decoder_dims 前面有 12 个空格（3 个 tab）
+# 3. ).to(self.device) 前面有 8 个空格（2 个 tab）

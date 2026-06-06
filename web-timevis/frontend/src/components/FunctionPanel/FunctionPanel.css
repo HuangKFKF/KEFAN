@@ -1,0 +1,42 @@
+.function-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.function-panel .ant-tabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.function-panel .ant-tabs-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.function-panel .ant-tabs-content-holder {
+  overflow: auto;
+}
+
+/* Overlay mode for floating panel */
+.function-panel-overlay {
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.function-panel-overlay .ant-tabs-content {
+  overflow: visible;
+}
+
+/* Compact mode for toolbar */
+.function-panel-compact {
+  display: flex;
+  align-items: center;
+}
+
+.function-panel-compact .ant-space {
+  display: flex;
+  align-items: center;
+}

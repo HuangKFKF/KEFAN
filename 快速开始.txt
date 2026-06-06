@@ -1,0 +1,96 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║          MNIST/Fashion-MNIST TimeVis 训练 - 快速开始                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📦 文件：mnist_fmnist_training_fixed.zip (99 KB)
+
+═══════════════════════════════════════════════════════════════════════
+
+🚀 三步开始：
+
+1️⃣  上传到服务器
+   - 使用 MobaXterm 拖拽上传到 /root/autodl-tmp/
+
+2️⃣  解压
+   cd /root/autodl-tmp
+   unzip mnist_fmnist_training_fixed.zip
+   cd temp_mnist_fmnist_package
+
+3️⃣  运行训练
+   python train_mnist.py        # MNIST (20 epochs, 1-2小时)
+   python train_fmnist.py        # Fashion-MNIST (50 epochs, 3-4小时)
+
+═══════════════════════════════════════════════════════════════════════
+
+📊 结果位置：
+
+MNIST:         /root/autodl-tmp/training_mnist/Model/
+Fashion-MNIST: /root/autodl-tmp/training_fmnist/Model/
+
+每个 Epoch_X/ 目录包含：
+  - subject_model.pth  (分类模型)
+  - bgimg.png          (决策边界背景 - 应该有清晰的颜色区域)
+  - vis_*.png          (完整可视化图片)
+  - embedding.npy      (2D 嵌入)
+
+═══════════════════════════════════════════════════════════════════════
+
+✅ 验证修复：
+
+修复前：背景是紫色纯色 ❌
+修复后：背景有清晰的决策边界，不同颜色区域 ✓
+
+═══════════════════════════════════════════════════════════════════════
+
+🔧 单独运行步骤（可选）：
+
+# 只训练分类模型
+python scripts/train_classification_generic.py --dataset mnist --epochs 20 \
+    --output_dir /root/autodl-tmp/training_mnist --device cuda
+
+# 只训练 TimeVis
+python scripts/train_classification_visualization_timevis.py \
+    --content_path /root/autodl-tmp/training_mnist --device cuda
+
+# 只生成可视化
+python scripts/generate_visualization_plots.py \
+    --content_path /root/autodl-tmp/training_mnist \
+    --start_epoch 1 --end_epoch 20
+
+# 只计算指标
+python scripts/calculate_evaluation_metrics.py \
+    --content_path /root/autodl-tmp/training_mnist \
+    --epochs 1,5,10,15,20 --device cuda
+
+═══════════════════════════════════════════════════════════════════════
+
+⚠️  常见问题：
+
+Q: CUDA 内存不足？
+A: 添加 --batch_size 64 参数
+
+Q: 模块导入错误？
+A: 确保在 temp_mnist_fmnist_package 目录下运行
+
+Q: 背景还是紫色？
+A: 检查 subject_model.pth 文件大小是否 > 40MB
+
+═══════════════════════════════════════════════════════════════════════
+
+📖 详细文档：
+
+- README.md                              (完整使用说明)
+- MNIST_FMNIST_VISUALIZATION_FIX.md      (技术细节)
+- MNIST_FMNIST_服务器部署指南.md         (部署步骤)
+
+═══════════════════════════════════════════════════════════════════════
+
+🎯 核心修复：
+
+添加了 ResNet18Wrapper 类，为模型增加：
+  - feature(x)     方法：提取 512D 特征
+  - prediction(x)  方法：从特征预测类别
+
+现在 MNIST/Fashion-MNIST 可以像 CIFAR-10 一样正常可视化了！
+
+═══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,38 @@
+# Backend Dockerfile
+FROM python:3.8-slim
+
+# 设置工作目录
+WORKDIR /app
+
+# 安装系统依赖
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# 复制后端代码
+COPY web-timevis/backend /app/backend
+COPY Vis /app/Vis
+COPY training_dynamic /app/training_dynamic
+
+# 安装Python依赖
+COPY web-timevis/backend/requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 安装训练相关依赖
+RUN pip install --no-cache-dir scikit-learn umap-learn numba -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 创建日志目录
+RUN mkdir -p /app/logs /app/uploads
+
+# 设置环境变量
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+
+# 暴露端口
+EXPOSE 8001
+
+# 启动命令
+WORKDIR /app/backend
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

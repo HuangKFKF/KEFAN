@@ -1,0 +1,77 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║          MNIST/Fashion-MNIST 云服务器快速部署卡片                   ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📦 文件: mnist_fmnist_server_package.zip (85 KB)
+
+🚀 4步部署流程
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  上传文件
+   • 使用 MobaXterm 连接服务器（user1）
+   • 上传到: /home/user1/Vis/
+
+2️⃣  解压
+   cd /home/user1/Vis
+   unzip mnist_fmnist_server_package.zip
+   cd mnist_fmnist_server_package
+
+3️⃣  设置环境
+   bash setup_environment.sh
+   conda activate timevis
+
+4️⃣  运行训练
+   python train_mnist.py        # MNIST (20 epochs, 1-2小时)
+   python train_fmnist.py       # Fashion-MNIST (50 epochs, 3-4小时)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 查看结果
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ls /home/user1/Vis/training_mnist/Model/Epoch_1/
+   
+   应该看到:
+   • subject_model.pth  (约 44MB)
+   • bgimg.png          (决策边界背景图 - 不是紫色!)
+   • vis_*.png          (完整可视化图片)
+   • embedding.npy      (2D 嵌入)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 修复内容
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✓ 添加 ResNet18Wrapper 类
+   ✓ 添加 feature() 和 prediction() 方法
+   ✓ 修复背景生成逻辑
+   ✓ 与 CIFAR-10 使用相同的可视化方式
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️  常见问题
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   CUDA 内存不足:
+   python scripts/train_classification_generic.py \
+       --dataset mnist --batch_size 64 --device cuda
+
+   后台运行:
+   screen -S mnist_training
+   python train_mnist.py
+   # Ctrl+A, D 断开
+   # screen -r mnist_training 重连
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 成功标志
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✓ MNIST 训练流程全部完成！
+   结果保存在: /home/user1/Vis/training_mnist
+   
+   bgimg.png 有清晰的决策边界（不是紫色纯色）✨
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+详细文档: 查看 MobaXterm部署指南.md

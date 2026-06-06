@@ -1,0 +1,78 @@
+
+.DS_Store
+.vscode/
+.kiro/
+.env*
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+venv-timevis/
+
+# Existing backend caches
+server/timevis_backend/__pycache__/
+
+# Datasets and generated training content
+data/
+uploads/
+report_assets/
+cifar10_data/
+autodl_upload/
+training_dynamic/
+training_dynamic_detection/
+training_dynamic_detection_real/
+training_dynamic_detection_sample/
+training_dynamic_quick_test/
+training_mnist/
+training_fmnist/
+voc_10class_large_noperson/
+分类可视化1/
+检测4.3/
+web-timevis/data/
+web-timevis/logs/
+web-timevis/models/
+web-timevis/uploads/
+web-timevis/venv/
+web-timevis/__pycache__/
+web-timevis/backend/uploads/
+web-timevis/backend/logs/
+web-timevis/frontend/node_modules/
+web-timevis/frontend/build/
+VisTool/Frontend/node_modules/
+VisTool/Frontend/tensorboard/
+Vis/singleVis/plot/plot_results/
+VisTool/Backend/singleVis/plot/plot_results/
+*.log
+
+# Temporary packaging / export folders
+_pkg_*/
+_package_*/
+_tmp_*/
+_tmp_*
+tmp_*/
+teacher_visualization_code_package_20260520/
+_zip_stage_*/
+
+# Archives and large generated bundles
+*.zip
+*.tar.gz
+*.7z
+*.rar
+*.docx
+
+# Model weights and generated arrays
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+
+# SQLite / local runtime files
+*.db
+*.sqlite
+*.sqlite3

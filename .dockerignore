@@ -1,0 +1,126 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!README.md
+docs/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Node modules and build artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Runtime data
+data/
+uploads/
+models/
+*.db
+*.db-shm
+*.db-wal
+
+# Backup files
+backups/
+*.backup
+*.bak
+
+# SSL certificates
+ssl/
+*.pem
+*.key
+*.crt
+
+# Docker files (don't copy into image)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Scripts (not needed in container)
+*.sh
+!run_training.sh
+
+# Test files
+tests/
+test_*.py
+*_test.py
+*.test.js
+*.spec.js
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Large data files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Training data (too large for image)
+Training_data/
+Testing_data/
+sprites/
+
+# Model checkpoints (too large)
+*.pth
+*.pt
+*.ckpt
+*.h5
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Cache directories
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# AutoDL specific
+autodl_upload/
+autodl_*.py
+download_results.bat
