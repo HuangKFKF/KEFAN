@@ -76,3 +76,9 @@ _zip_stage_*/
 *.db
 *.sqlite
 *.sqlite3
+
+# Local helper artifacts and non-code exports
+*.bat
+/*.txt
+*.pptx
+VisTool/Backend/server/*.csv
