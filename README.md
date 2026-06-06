@@ -1,89 +1,164 @@
 # Training Visualizer
 
-## 项目简介
+> A portfolio project for training-process visualization in deep learning, covering both image classification and object detection workflows.
 
-`Training Visualizer` 是一个面向深度学习训练过程分析的可视化项目，重点关注模型在训练过程中的表征演化、决策边界变化与样本关系变化。
+## Project Overview
 
-本仓库同时覆盖两类任务：
+`Training Visualizer` is a project I built around **deep learning training dynamics visualization**.  
+Its goal is to make model behavior during training easier to inspect and explain by showing:
 
-- 图像分类任务的训练可视化
-- 目标检测任务的训练可视化
+- feature evolution across epochs
+- decision boundary changes during optimization
+- sample-level structure in representation space
+- training dynamics for both classification and detection tasks
 
-项目整体围绕 TimeVis 及相关可视化方法展开，支持训练、特征提取、降维投影、可视化渲染与指标评估等流程。
+This repository combines **computer vision**, **representation learning**, **visual analytics**, and **engineering implementation** into one end-to-end project.
 
-## 核心能力
+## Why This Project Matters
 
-- 支持分类任务训练动态可视化
-- 支持检测任务训练动态可视化
-- 支持 TimeVis 时序可视化流程
-- 支持多种投影方法的对比评估
-- 支持可视化质量指标与传统任务指标的计算
-- 提供 Web 端可视化系统 `web-timevis`
+Most model training pipelines focus only on final task metrics such as accuracy or mAP.  
+This project focuses on a harder and more research-oriented question:
 
-## 目录结构
+**What is happening inside the model during training, and how can we visualize it in a reliable and interpretable way?**
 
-- `Vis/`
-  核心可视化算法、评估逻辑与训练动态分析代码
+To answer that, I implemented workflows for:
 
-- `VisTool/`
-  扩展的可视化工具代码，包含前后端相关实现
+- extracting intermediate features from trained models
+- building temporal visualization pipelines across epochs
+- comparing projection methods such as TimeVis, UMAP, PCA, and t-SNE
+- evaluating visualization quality with both projection metrics and task metrics
+- supporting classification and detection tasks under a unified project structure
 
-- `scripts/`
-  主要训练、数据准备、可视化生成与评估脚本
+## What This Repository Demonstrates
 
-- `web-timevis/`
-  Web 端可视化系统，包含前端、后端与部署相关代码
+As a portfolio project, this repository is intended to show capability in the following areas:
 
-## 环境说明
+### 1. Machine Learning / Deep Learning Engineering
 
-本仓库仅保留源码、配置文件与必要说明，以下内容未随仓库一并提供：
+- classification and detection training workflows
+- feature extraction and embedding generation
+- support for both **Faster R-CNN** and **YOLO-style** detection pipelines
+- metric evaluation for classification and detection tasks
 
-- 数据集原始文件
-- 训练生成的中间结果
-- 模型权重与缓存文件
-- 本地测试脚本和一次性辅助文件
+### 2. Computer Vision
 
-如需完整运行项目，需要自行准备对应数据集与训练环境。
+- training visualization for image classification
+- training visualization for object detection
+- handling class-level, sample-level, and temporal behavior in visual tasks
 
-## 快速开始
+### 3. Visualization & Interpretability
 
-1. 安装 Python 依赖  
-   依赖文件可参考：
-   - `Vis/requirements.txt`
-   - `VisTool/Backend/requirements.txt`
-   - `web-timevis/backend/requirements.txt`
+- TimeVis-style temporal embedding workflows
+- projection comparison across multiple methods
+- visualization quality evaluation
+- boundary-oriented and sample-structure-oriented analysis
 
-2. 准备数据集  
-   根据任务类型准备分类或检测数据集，并按照脚本约定放置到对应目录。
+### 4. Full-Stack / Tooling Ability
 
-3. 运行核心脚本  
-   常用入口位于 `scripts/` 目录，例如：
-   - 分类训练：`train_classification_generic.py`
-   - 分类可视化：`train_classification_visualization_timevis.py`
-   - 检测训练：`train_detection_model.py`
-   - Faster R-CNN 检测可视化：`train_frcnn_detection_timevis.py`
-   - YOLO 检测可视化：`train_yolo_detection_timevis.py`
-   - 指标评估：`calculate_classification_baseline_metrics.py`
-   - 指标评估：`calculate_detection_baseline_metrics.py`
+- Python-based backend and workflow scripts
+- web-based visualization system in `web-timevis/`
+- data processing, experiment orchestration, rendering, and reporting scripts
+- repository cleanup and organization for maintainable delivery
 
-4. 使用 Web 系统  
-   如需通过网页界面查看结果，可进入 `web-timevis/` 目录使用前后端系统。
+## Tech Stack
 
-## 适用场景
+### Core Languages
 
-本项目适合以下用途：
+- Python
+- TypeScript / JavaScript
+- HTML / CSS
 
-- 研究模型训练过程中的表征变化
-- 对比不同降维或可视化方法的效果
-- 分析分类与检测任务中的样本结构演化
-- 进行训练过程可解释性展示
+### ML / CV Related
 
-## 说明
+- PyTorch
+- feature extraction workflows
+- TimeVis-related visualization pipeline
+- classification and detection evaluation scripts
 
-当前仓库已经做过一次精简，优先保留了核心源码、主要脚本和必要配置，因此更适合用于：
+### Web / Engineering
 
-- 代码阅读
-- 项目展示
-- 后续维护与二次开发
+- React-based frontend in `web-timevis/frontend`
+- backend services in `web-timevis/backend`
+- Docker / Compose deployment files
 
-如果需要完整复现实验，建议结合本地数据、训练结果与实际运行环境一并使用。
+## Repository Structure
+
+- `Vis/`  
+  Core visualization algorithms, evaluation logic, and training-dynamics-related implementation.
+
+- `VisTool/`  
+  Additional visualization tooling and legacy/extended implementations.
+
+- `scripts/`  
+  Main training, evaluation, data preparation, and visualization generation scripts.
+
+- `web-timevis/`  
+  Web-based visualization system with frontend and backend components.
+
+## Representative Workflows
+
+Examples of core scripts kept in this repository:
+
+- `scripts/train_classification_generic.py`  
+  classification training entry
+
+- `scripts/train_classification_visualization_timevis.py`  
+  classification visualization workflow with TimeVis
+
+- `scripts/train_detection_model.py`  
+  detection training entry
+
+- `scripts/train_frcnn_detection_timevis.py`  
+  Faster R-CNN based detection visualization workflow
+
+- `scripts/train_yolo_detection_timevis.py`  
+  YOLO-based detection visualization workflow
+
+- `scripts/calculate_classification_baseline_metrics.py`  
+  classification metric evaluation
+
+- `scripts/calculate_detection_baseline_metrics.py`  
+  detection metric evaluation
+
+## Engineering Notes
+
+This repository has been intentionally cleaned up to serve as a **code portfolio project** rather than a raw experiment dump.
+
+To keep the project readable and recruiter-friendly, I removed:
+
+- large generated data artifacts
+- model weights and caches
+- temporary packaging files
+- most one-off helper scripts
+- excessive process documentation
+
+What remains is the part most useful for code review:
+
+- core source code
+- main training and evaluation workflows
+- main visualization system
+- essential project configuration
+
+## Roles This Project Supports
+
+This project is especially relevant for applications in roles such as:
+
+- Machine Learning Engineer
+- Computer Vision Engineer
+- AI Engineer
+- Applied Research Engineer
+- Visualization / ML Tooling Engineer
+
+## Notes
+
+This repository does **not** include large datasets, model checkpoints, or local runtime artifacts.  
+If full reproduction is needed, the corresponding datasets and training environment should be prepared separately.
+
+## Contact / Portfolio Use
+
+This repository is intended to be presented as a portfolio project showcasing:
+
+- end-to-end ML engineering ability
+- computer vision project experience
+- visualization and interpretability work
+- practical repository organization and delivery quality
